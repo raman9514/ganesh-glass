@@ -32,6 +32,7 @@
     <nav>
       <ul class="nav-menu" id="nav-menu">
         <li><a href="#hero" class="nav-item-link light-hero active">Home</a></li>
+        <li><a href="#categories" class="nav-item-link light-hero">Categories</a></li>
         <li><a href="#services" class="nav-item-link light-hero">Services</a></li>
         <li><a href="#portfolio" class="nav-item-link light-hero">Gallery</a></li>
         <li><a href="#clients" class="nav-item-link light-hero">Clients</a></li>
@@ -55,6 +56,7 @@
   <aside class="mobile-nav-drawer" id="mobile-drawer">
     <ul class="mobile-nav-list">
       <li><a href="#hero" class="mobile-nav-link">Home</a></li>
+      <li><a href="#categories" class="mobile-nav-link">Categories</a></li>
       <li><a href="#services" class="mobile-nav-link">Services</a></li>
       <li><a href="#portfolio" class="mobile-nav-link">Gallery</a></li>
       <li><a href="#clients" class="mobile-nav-link">Clients</a></li>
@@ -83,7 +85,150 @@
       
       <div class="section-content-bottom">
         <a href="#contact" class="btn btn-dark">Get Quote</a>
-        <a href="#portfolio" class="btn btn-secondary">View Work</a>
+        <a href="#categories" class="btn btn-secondary">Explore Categories</a>
+      </div>
+    </section>
+
+    <!-- Section 2: All Product Categories (Interactive 10-Type Showcase) -->
+    <section class="snap-section centered categories-section" id="categories">
+      <div class="categories-wrapper reveal">
+        <div class="categories-header">
+          <span class="categories-eyebrow">Complete Product Range</span>
+          <h2>Explore All Categories</h2>
+          <p>Select any category below to view multiple real architectural installations &amp; design options.</p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid" role="list">
+          <!-- 1. Shower Cubicle -->
+          <button type="button" class="category-card" data-category="shower-cubicle" role="listitem">
+            <img src="assets/images/categories/shower-cubicle-1.jpg" alt="Shower Cubicle" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">01</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Shower Cubicle</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 2. Glass Partition -->
+          <button type="button" class="category-card" data-category="glass-partition" role="listitem">
+            <img src="assets/images/categories/glass-partition-1.jpg" alt="Glass Partition" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">02</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Glass Partition</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 3. Slim Profile -->
+          <button type="button" class="category-card" data-category="slim-profile" role="listitem">
+            <img src="assets/images/categories/slim-profile-1.jpg" alt="Slim Profile" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">03</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Slim Profile</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 4. Aluminum Glazing & Glass -->
+          <button type="button" class="category-card" data-category="aluminum-glazing" role="listitem">
+            <img src="assets/images/categories/aluminum-glazing-1.jpg" alt="Aluminum Glazing and Glass" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">04</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Aluminum Glazing &amp; Glass</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 5. Spider Glazing -->
+          <button type="button" class="category-card" data-category="spider-glazing" role="listitem">
+            <img src="assets/images/categories/spider-glazing-1.jpg" alt="Spider Glazing" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">05</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Spider Glazing</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 6. Slim Sliding & Door -->
+          <button type="button" class="category-card" data-category="slim-sliding" role="listitem">
+            <img src="assets/images/categories/slim-sliding-1.jpg" alt="Slim Sliding and Door" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">06</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Slim Sliding &amp; Door</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 7. Slim Profile Cubicle -->
+          <button type="button" class="category-card" data-category="slim-profile-cubicle" role="listitem">
+            <img src="assets/images/categories/slim-profile-2.jpg" alt="Slim Profile Cubicle" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">07</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Slim Profile Cubicle</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 8. LED Mirror -->
+          <button type="button" class="category-card" data-category="led-mirror" role="listitem">
+            <img src="assets/images/categories/led-mirror-1.jpg" alt="LED Mirror" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">08</span>
+              <span class="category-count">2 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>LED Mirror</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 9. Premium Mirror -->
+          <button type="button" class="category-card" data-category="premium-mirror" role="listitem">
+            <img src="assets/images/categories/premium-mirror-1.jpg" alt="Premium Mirror" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">09</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Premium Mirror</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+
+          <!-- 10. Stylish Aluminum & Glass Partition -->
+          <button type="button" class="category-card" data-category="stylish-partition" role="listitem">
+            <img src="assets/images/partition.png" alt="Stylish Aluminum and Glass Partition" class="category-card-img" loading="lazy">
+            <div class="category-card-top">
+              <span class="category-index">10</span>
+              <span class="category-count">3 Photos</span>
+            </div>
+            <div class="category-card-bottom">
+              <h3>Stylish Aluminum &amp; Glass Partition</h3>
+              <span class="category-cta">View Designs &rarr;</span>
+            </div>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -423,6 +568,7 @@
       <footer class="site-footer" style="width: 100%; margin-top: auto;">
         <div class="footer-links">
           <a href="#hero" class="footer-link">Home</a>
+          <a href="#categories" class="footer-link">Categories</a>
           <a href="#services" class="footer-link">Services</a>
           <a href="#portfolio" class="footer-link">Gallery</a>
           <a href="#clients" class="footer-link">Clients</a>
@@ -444,6 +590,42 @@
     <a href="tel:+919319259964" class="mobile-sticky-bar-btn" aria-label="Call Ganesh Glass now">
       <span>📞 Call Now</span>
     </a>
+  </div>
+
+  <!-- Category Multi-Image Showcase Modal -->
+  <div class="category-modal-backdrop" id="category-modal-backdrop" aria-hidden="true">
+    <div class="category-modal" role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
+      <div class="category-modal-header">
+        <div class="category-modal-title-group">
+          <span class="category-modal-badge" id="category-modal-badge">Category 01</span>
+          <h2 id="category-modal-title">Shower Cubicle</h2>
+          <p id="category-modal-desc">Custom toughened glass enclosures engineered for modern luxury bathrooms.</p>
+        </div>
+        <button type="button" class="category-modal-close" id="category-modal-close" aria-label="Close category gallery">&times;</button>
+      </div>
+
+      <div class="category-modal-tabs" id="category-modal-tabs" role="tablist" aria-label="Switch category"></div>
+
+      <div class="category-modal-body">
+        <div class="category-modal-grid" id="category-modal-grid"></div>
+      </div>
+
+      <div class="category-modal-footer">
+        <span class="category-modal-note">Available in custom dimensions, glass tints &amp; hardware finishes across Delhi NCR.</span>
+        <button type="button" class="btn btn-dark category-quote-btn" id="category-quote-btn">Get Quote for This Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="category-lightbox" id="category-lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo preview">&times;</button>
+    <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">&#8592;</button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">&#8594;</button>
   </div>
 
   <!-- JavaScript -->

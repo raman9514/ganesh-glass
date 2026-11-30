@@ -115,6 +115,430 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
+  // --- All Categories Multi-Image Gallery Modal & Lightbox ---
+  const CATEGORY_GALLERIES = [
+    {
+      id: 'shower-cubicle',
+      index: '01',
+      title: 'Shower Cubicle',
+      description: '10mm–12mm toughened frameless shower enclosures with SS-304 hinges, matte black, chrome, or brushed gold hardware.',
+      workType: 'glass',
+      images: [
+        {
+          src: 'assets/images/categories/shower-cubicle-1.jpg',
+          title: 'Frameless Corner Glass Shower Cubicle',
+          caption: '12mm clear toughened glass with polished chrome heavy-duty hinges and vertical pull bar.'
+        },
+        {
+          src: 'assets/images/categories/shower-cubicle-2.jpg',
+          title: 'Matte Black Walk-In Shower Enclosure',
+          caption: 'Minimalist fixed + swing glass enclosure with matte black clamps and floor U-channel.'
+        },
+        {
+          src: 'assets/images/shower_enclosure.png',
+          title: 'Luxury Marble Hinged Shower Cubicle',
+          caption: 'Custom floor-to-ceiling tempered shower cabin engineered for modern master suites.'
+        }
+      ]
+    },
+    {
+      id: 'glass-partition',
+      index: '02',
+      title: 'Glass Partition',
+      description: 'Frameless acoustic office dividers and toughened residential glass walls engineered for light and privacy.',
+      workType: 'glass',
+      images: [
+        {
+          src: 'assets/images/categories/glass-partition-1.jpg',
+          title: 'Frameless Acoustic Office Partition',
+          caption: 'Floor-to-ceiling clear tempered glass conference enclosure with brushed steel patch fittings.'
+        },
+        {
+          src: 'assets/images/categories/glass-partition-2.jpg',
+          title: 'Fluted & Clear Residential Glass Divider',
+          caption: 'Custom ribbed fluted glass paired with clear panels for living and dining separation.'
+        },
+        {
+          src: 'assets/images/partition.png',
+          title: 'Full-Height Architectural Grid Partition',
+          caption: 'Contemporary interior glass wall with integrated hinged door and acoustic sealing.'
+        }
+      ]
+    },
+    {
+      id: 'slim-profile',
+      index: '03',
+      title: 'Slim Profile',
+      description: 'Ultra-narrow 16mm–20mm anodized aluminum profile glass systems for sleek, uninterrupted interiors.',
+      workType: 'aluminum',
+      images: [
+        {
+          src: 'assets/images/categories/slim-profile-1.jpg',
+          title: 'Champagne-Bronze Slim Profile Door',
+          caption: 'Ultra-thin champagne anodized aluminum vertical stiles with full-height clear glass.'
+        },
+        {
+          src: 'assets/images/categories/slim-profile-2.jpg',
+          title: 'Charcoal Slim Frame Smoked Glass',
+          caption: 'Dark charcoal slim-profile aluminum framing paired with sleek grey tinted glass.'
+        },
+        {
+          src: 'assets/images/categories/slim-sliding-2.jpg',
+          title: 'Minimalist Slim Mullion System',
+          caption: 'Precision-engineered slim tracks and narrow sightlines for modern luxury residences.'
+        }
+      ]
+    },
+    {
+      id: 'aluminum-glazing',
+      index: '04',
+      title: 'Aluminum Glazing & Glass',
+      description: 'Weather-tight structural curtain walls, heavy-duty thermally broken facades, and multi-story glazing.',
+      workType: 'curtain-wall',
+      images: [
+        {
+          src: 'assets/images/categories/aluminum-glazing-1.jpg',
+          title: 'Commercial Curtain Wall Facade',
+          caption: 'High-performance double-glazed aluminum curtain wall built for commercial towers.'
+        },
+        {
+          src: 'assets/images/categories/aluminum-glazing-2.jpg',
+          title: 'Architectural Villa Glass Glazing',
+          caption: 'Charcoal powder-coated aluminum window walls and corner structural glazing.'
+        },
+        {
+          src: 'assets/images/categories/aluminum-glazing-3.jpg',
+          title: 'Double-Height Lobby Mullion Glazing',
+          caption: 'High-span anodized aluminum mullion and transom facade for corporate entrances.'
+        }
+      ]
+    },
+    {
+      id: 'spider-glazing',
+      index: '05',
+      title: 'Spider Glazing',
+      description: 'Point-fixed frameless structural facades using SS-316 4-way spider brackets and tempered glass fins.',
+      workType: 'curtain-wall',
+      images: [
+        {
+          src: 'assets/images/categories/spider-glazing-1.jpg',
+          title: 'Point-Fixed Atrium Glass Facade',
+          caption: 'Double-height frameless corporate entrance supported by structural glass fins.'
+        },
+        {
+          src: 'assets/images/categories/spider-glazing-2.jpg',
+          title: '4-Way Stainless Steel Spider Fittings',
+          caption: 'Precision-machined SS-316 spider connectors and routels for zero-mullion clarity.'
+        },
+        {
+          src: 'assets/images/categories/spider-glazing-3.jpg',
+          title: 'Frameless Spider Canopy & Entrance',
+          caption: 'Integrated glass entrance doors and overhead point-fixed facade canopy.'
+        }
+      ]
+    },
+    {
+      id: 'slim-sliding',
+      index: '06',
+      title: 'Slim Sliding & Door',
+      description: 'Smooth multi-track, telescopic, and soft-close slim aluminum sliding doors for patios and interiors.',
+      workType: 'aluminum',
+      images: [
+        {
+          src: 'assets/images/categories/slim-sliding-1.jpg',
+          title: 'Multi-Track Terrace Sliding Doors',
+          caption: 'Ultra-slim matte black aluminum sliding glass doors opening seamlessly to outdoor decks.'
+        },
+        {
+          src: 'assets/images/categories/slim-sliding-2.jpg',
+          title: 'Telescopic Kitchen-Dining Slider',
+          caption: 'Synchronized multi-panel slim glass sliding partition with concealed top track.'
+        },
+        {
+          src: 'assets/images/sliding_doors.png',
+          title: 'Poolside Slim Aluminum Sliding Door',
+          caption: 'Heavy-duty acoustic double-glazed sliding system with recessed floor threshold.'
+        }
+      ]
+    },
+    {
+      id: 'slim-profile-cubicle',
+      index: '07',
+      title: 'Slim Profile Cubicle',
+      description: 'Modular slim-framed glass cabins and executive office cubicles combining acoustic comfort with modern design.',
+      workType: 'aluminum',
+      images: [
+        {
+          src: 'assets/images/categories/slim-profile-2.jpg',
+          title: 'Charcoal Slim-Frame Lounge Cabin',
+          caption: 'Enclosed smoked-glass cabin built with razor-thin charcoal aluminum profiles.'
+        },
+        {
+          src: 'assets/images/categories/slim-profile-1.jpg',
+          title: 'Bronze Slim-Profile Executive Cubicle',
+          caption: 'Private studio enclosure featuring champagne-bronze slim frame and pivot door.'
+        },
+        {
+          src: 'assets/images/categories/glass-partition-1.jpg',
+          title: 'Corner Acoustic Glass Office Cabin',
+          caption: 'L-shaped enclosed meeting cubicle engineered for contemporary workspaces.'
+        }
+      ]
+    },
+    {
+      id: 'led-mirror',
+      index: '08',
+      title: 'LED Mirror',
+      description: 'Custom backlit and edge-lit vanity mirrors with warm/cool touch dimming and anti-fog defoggers.',
+      workType: 'glass',
+      images: [
+        {
+          src: 'assets/images/categories/led-mirror-1.jpg',
+          title: 'Warm Halo Backlit Oval LED Mirrors',
+          caption: 'Frameless oval vanity mirrors with concealed warm-white perimeter LED glow.'
+        },
+        {
+          src: 'assets/images/categories/led-mirror-2.jpg',
+          title: 'Edge-Lit Vanity LED Mirror Strip',
+          caption: 'Precision sandblasted light channel integrated on 5mm copper-free Saint-Gobain mirror.'
+        }
+      ]
+    },
+    {
+      id: 'premium-mirror',
+      index: '09',
+      title: 'Premium Mirror',
+      description: 'Architectural bronze, smoked grey, beveled geometric, and distortion-free decorative wall mirrors.',
+      workType: 'glass',
+      images: [
+        {
+          src: 'assets/images/categories/premium-mirror-1.jpg',
+          title: 'Bronze Tinted Beveled Mirror Wall',
+          caption: 'Floor-to-ceiling tinted bronze mirror grid expanding light and spatial depth.'
+        },
+        {
+          src: 'assets/images/categories/premium-mirror-2.jpg',
+          title: 'Architectural Grid Beveled Panelling',
+          caption: 'Precision diamond-polished and beveled mirror tiles for luxury living spaces.'
+        },
+        {
+          src: 'assets/images/categories/premium-mirror-3.jpg',
+          title: 'Full-Height Luxury Living Mirror',
+          caption: 'Seamless custom-sized decorative mirror installation with recessed cove reflection.'
+        }
+      ]
+    },
+    {
+      id: 'stylish-partition',
+      index: '10',
+      title: 'Stylish Aluminum & Glass Partition',
+      description: 'Bespoke designer aluminum grid, fluted, tinted, and laminated glass partitions tailored to your interiors.',
+      workType: 'aluminum',
+      images: [
+        {
+          src: 'assets/images/partition.png',
+          title: 'Designer Black Grid Aluminum Partition',
+          caption: 'Architectural black anodized aluminum mullion grid with hinged glass door.'
+        },
+        {
+          src: 'assets/images/categories/glass-partition-2.jpg',
+          title: 'Bronze Frame Fluted Glass Partition',
+          caption: 'Alternating clear and fluted glass bays framed in sleek dark bronze aluminum.'
+        },
+        {
+          src: 'assets/images/categories/slim-sliding-2.jpg',
+          title: 'Telescopic Architectural Room Divider',
+          caption: 'Stylish multi-bay slim aluminum & glass partition separating open-plan rooms.'
+        }
+      ]
+    }
+  ];
+
+  const categoryCards = document.querySelectorAll('.category-card');
+  const modalBackdrop = document.getElementById('category-modal-backdrop');
+  const modalBadge = document.getElementById('category-modal-badge');
+  const modalTitle = document.getElementById('category-modal-title');
+  const modalDesc = document.getElementById('category-modal-desc');
+  const modalTabs = document.getElementById('category-modal-tabs');
+  const modalGrid = document.getElementById('category-modal-grid');
+  const modalClose = document.getElementById('category-modal-close');
+  const categoryQuoteBtn = document.getElementById('category-quote-btn');
+
+  const lightbox = document.getElementById('category-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+
+  let activeCategoryObj = null;
+  let activeLightboxIndex = 0;
+
+  const renderModalTabs = (activeId) => {
+    if (!modalTabs) return;
+    modalTabs.innerHTML = '';
+    CATEGORY_GALLERIES.forEach((cat) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `category-modal-tab${cat.id === activeId ? ' active' : ''}`;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', cat.id === activeId ? 'true' : 'false');
+      btn.textContent = `${cat.index}. ${cat.title}`;
+      btn.addEventListener('click', () => openCategoryModal(cat.id));
+      modalTabs.appendChild(btn);
+
+      if (cat.id === activeId) {
+        requestAnimationFrame(() => {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      }
+    });
+  };
+
+  const openLightbox = (imgIndex) => {
+    if (!activeCategoryObj || !lightbox) return;
+    const total = activeCategoryObj.images.length;
+    activeLightboxIndex = ((imgIndex % total) + total) % total;
+    const item = activeCategoryObj.images[activeLightboxIndex];
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.title;
+    lightboxCaption.textContent = `${activeCategoryObj.title} — ${item.title} (${activeLightboxIndex + 1}/${total})`;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+  };
+
+  const openCategoryModal = (categoryId) => {
+    const category = CATEGORY_GALLERIES.find((c) => c.id === categoryId);
+    if (!category || !modalBackdrop) return;
+
+    activeCategoryObj = category;
+    modalBadge.textContent = `Category ${category.index} of ${CATEGORY_GALLERIES.length}`;
+    modalTitle.textContent = category.title;
+    modalDesc.textContent = category.description;
+    categoryQuoteBtn.textContent = `Get Quote for ${category.title}`;
+
+    renderModalTabs(category.id);
+
+    modalGrid.innerHTML = '';
+    modalGrid.classList.toggle('two-items', category.images.length === 2);
+
+    category.images.forEach((imgObj, idx) => {
+      const card = document.createElement('div');
+      card.className = 'category-photo-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Enlarge ${imgObj.title}`);
+
+      card.innerHTML = `
+        <div class="category-photo-thumb">
+          <img src="${imgObj.src}" alt="${imgObj.title}" loading="eager">
+          <span class="category-photo-zoom" aria-hidden="true">&#10530;</span>
+        </div>
+        <div class="category-photo-meta">
+          <h4>${imgObj.title}</h4>
+          <p>${imgObj.caption}</p>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openLightbox(idx));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+
+      modalGrid.appendChild(card);
+    });
+
+    modalBackdrop.classList.add('open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeCategoryModal = () => {
+    if (!modalBackdrop) return;
+    closeLightbox();
+    modalBackdrop.classList.remove('open');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  categoryCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const catId = card.getAttribute('data-category');
+      openCategoryModal(catId);
+    });
+  });
+
+  if (modalClose) {
+    modalClose.addEventListener('click', closeCategoryModal);
+  }
+
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) {
+        closeCategoryModal();
+      }
+    });
+  }
+
+  if (categoryQuoteBtn) {
+    categoryQuoteBtn.addEventListener('click', () => {
+      if (!activeCategoryObj) return;
+      const selectedCat = activeCategoryObj;
+      closeCategoryModal();
+
+      const inquireSection = document.getElementById('inquire');
+      const workSelect = document.getElementById('contact-work');
+      const messageBox = document.getElementById('contact-message');
+
+      if (workSelect && selectedCat.workType) {
+        workSelect.value = selectedCat.workType;
+      }
+      if (messageBox && !messageBox.value.trim()) {
+        messageBox.value = `Looking for a quote for ${selectedCat.title}. Please share options and pricing.`;
+      }
+      if (inquireSection) {
+        inquireSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+  }
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
+  }
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (lightbox && lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
+    } else if (modalBackdrop && modalBackdrop.classList.contains('open')) {
+      if (e.key === 'Escape') closeCategoryModal();
+    }
+  });
+
+
   // --- Portfolio Carousel & Filtering System ---
   const filterTabs = document.querySelectorAll('.filter-tab');
   const portfolioCards = document.querySelectorAll('.portfolio-card');
